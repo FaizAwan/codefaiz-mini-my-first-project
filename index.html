@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+  <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+
+  <main class="login-card">
+    <div class="brand">
+      <span class="brand-logo">🎓</span>
+      <h1>School Management System</h1>
+      <p class="muted">Sign in to continue</p>
+    </div>
+
+    <form id="login-form" novalidate>
+      <label>Role
+        <select id="login-role" required>
+          <option value="admin">Admin</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+          <option value="parent">Parent</option>
+        </select>
+      </label>
+      <label>Username
+        <input id="login-username" type="text" autocomplete="username" placeholder="e.g. admin" required>
+      </label>
+      <label>Password
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <details class="demo-box">
+      <summary>Demo accounts (click to view)</summary>
+      <ul>
+        <li><strong>Admin:</strong> admin / admin123</li>
+        <li><strong>Teacher:</strong> teacher / teacher123</li>
+        <li><strong>Student:</strong> student / student123</li>
+        <li><strong>Parent:</strong> parent / parent123</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
