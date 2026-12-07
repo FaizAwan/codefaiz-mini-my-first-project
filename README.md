@@ -1,5 +1,5 @@
-# SCHOOL MANAGEMENT SYSTEM
+# Messaging App
 
 Built by **Myself Mini** with CodeFaiz Studio.
 
-Live: https://codefaiz.smartestdeveloper.tech/mini/my-first-project/
+Live website: https://smartestdeveloper.tech/mini/my-first-project/

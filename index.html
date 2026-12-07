@@ -1,55 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Management System - Login</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CodeFaiz Messenger — Business WhatsApp-style Chat</title>
+<meta name="description" content="A WhatsApp-style team chat platform. 1-to-1 & group chats, media, voice notes, read receipts, tenant plan PKR 6,000/mo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/landing.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
-<body class="login-body">
-  <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+<body class="bg-#F7F9FB text-#0B2545 font-Inter">
+  <!-- Landing demo banner -->
+  <div class="demo-banner" id="demoBanner">
+    <i class="fa-solid fa-flask"></i>
+    <span>Front-end preview — auth uses <strong>localStorage</strong>. Django backend files are included for local use.</span>
+  </div>
 
-  <main class="login-card">
-    <div class="brand">
-      <span class="brand-logo">🎓</span>
-      <h1>School Management System</h1>
-      <p class="muted">Sign in to continue</p>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-comments"></i></span>
+        <span class="brand-name">CodeFaiz<b>Messenger</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#pricing" class="btn btn-ghost">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up <i class="fa-solid fa-arrow-right"></i></a>
+        <button class="nav-burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
     </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="#pricing" class="btn btn-ghost">Log in</a>
+    </div>
+  </header>
 
-    <form id="login-form" novalidate>
-      <label>Role
-        <select id="login-role" required>
-          <option value="admin">Admin</option>
-          <option value="teacher">Teacher</option>
-          <option value="student">Student</option>
-          <option value="parent">Parent</option>
-        </select>
-      </label>
-      <label>Username
-        <input id="login-username" type="text" autocomplete="username" placeholder="e.g. admin" required>
-      </label>
-      <label>Password
-        <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required>
-      </label>
-      <p id="login-error" class="error" role="alert"></p>
-      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-    </form>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-text">
+          <span class="chip"><i class="fa-solid fa-bolt"></i> Real-time WhatsApp-style messaging</span>
+          <h1>Run your business chat <span class="grad">like WhatsApp</span> — in your own branded app.</h1>
+          <p class="lead">One-to-one chats, group chats, photos, voice notes, and delivery receipts. Multi-tenant SaaS at a flat <strong>PKR 6,000/month</strong>. Each tenant sees only its own data.</p>
+          <div class="cta-row">
+            <a href="signup.html" class="btn btn-primary btn-lg">Start free <i class="fa-solid fa-rocket"></i></a>
+            <a href="features.html" class="btn btn-outline btn-lg">See all features</a>
+          </div>
+          <div class="trust">
+            <div><strong>100%</strong><span>Your own tenant</span></div>
+            <div><strong>&lt;50ms</strong><span>Websocket msg</span></div>
+            <div><strong>PKR 6k</strong><span>/mo flat rate</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="chat-mock glass">
+            <div class="chat-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="chat-title">Group · Sales Team</span></div>
+            <div class="chat-bubbles">
+              <div class="bubble in">Salam, price for 12 units?</div>
+              <div class="bubble out">PKR 1,850 each. Bulk 10% off.</div>
+              <div class="bubble in">Deal. Send invoice 📄</div>
+              <div class="bubble out file"><i class="fa-solid fa-file-invoice"></i> invoice-032.pdf</div>
+              <div class="bubble out voice"><i class="fa-solid fa-microphone"></i><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 0:08 <i class="fa-solid fa-check-double ticks read"></i></div>
+            </div>
+            <div class="chat-input"><i class="fa-solid fa-face-smile"></i><input placeholder="Type a message…" /><i class="fa-solid fa-paper-plane send"></i></div>
+          </div>
+          <div class="stat-card glass float-1"><i class="fa-solid fa-users-group"></i><div><strong>12</strong><span>Team chats</span></div></div>
+          <div class="stat-card glass float-2"><i class="fa-solid fa-shield-halved"></i><div><strong>99.9%</strong><span>Uptime</span></div></div>
+        </div>
+      </div>
+    </section>
 
-    <details class="demo-box">
-      <summary>Demo accounts (click to view)</summary>
-      <ul>
-        <li><strong>Admin:</strong> admin / admin123</li>
-        <li><strong>Teacher:</strong> teacher / teacher123</li>
-        <li><strong>Student:</strong> student / student123</li>
-        <li><strong>Parent:</strong> parent / parent123</li>
-      </ul>
-    </details>
+    <!-- LOGO STRIP -->
+    <section class="strip">
+      <div class="container">
+        <p>Trusted by local businesses in Pakistan</p>
+        <div class="strip-row">
+          <span class="lg"><i class="fa-solid fa-store"></i> Chai Point</span>
+          <span class="lg"><i class="fa-solid fa-truck-fast"></i> Rides PK</span>
+          <span class="lg"><i class="fa-solid fa-bag-shopping"></i> Zainab Bazaar</span>
+          <span class="lg"><i class="fa-solid fa-utensils"></i> Kulfi House</span>
+          <span class="lg"><i class="fa-solid fa-paw"></i> VetCare</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <span class="chip light">Why CodeFaiz Messenger</span>
+          <h2>Everything a team chat needs — nothing you don’t.</h2>
+          <p class="muted">Ships in minutes. Fully multi-tenant, fully yours.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card feat" href="features.html#chats">
+            <div class="ico"><i class="fa-solid fa-comment-dots"></i></div>
+            <h3>1-to-1 & Group chats</h3>
+            <p>Send messages, @-mention, pin, archive. Read, delivered, sent ticks.</p>
+          </a>
+          <a class="card feat" href="features.html#media">
+            <div class="ico"><i class="fa-solid fa-photo-film"></i></div>
+            <h3>Photos & Voice notes</h3>
+            <p>Attach images, record voice, transcribe on demand (planned).</p>
+          </a>
+          <a class="card feat" href="features.html#realtime">
+            <div class="ico"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Real-time, offline-first</h3>
+            <p>Websockets + offline queue. Messages arrive even on unstable networks.</p>
+          </a>
+          <a class="card feat" href="features.html#tenant">
+            <div class="ico"><i class="fa-solid fa-building-shield"></i></div>
+            <h3>Multi-tenant, isolated</h3>
+            <p>Every row has a tenant_id. One business can’t see another. Verified on every request.</p>
+          </a>
+          <a class="card feat" href="features.html#payments">
+            <div class="ico"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <h3>Pakistani payments</h3>
+            <p>JazzCash, EasyPaisa, bank transfer (super-admin approved). PKR 6,000/mo.</p>
+          </a>
+          <a class="card feat" href="features.html#dashboard">
+            <div class="ico"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Dashboard & reports</h3>
+            <p>Message totals, active users, printable exports. Full CRUD & search everywhere.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how band-#103A74 text-#fff">
+      <div class="container">
+        <div class="sec-head light">
+          <span class="chip dark">Simple flow</span>
+          <h2>From signup to your first message in 5 minutes</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Sign up</h3><p>Create your tenant. Pick a business name and plan.</p></div>
+          <div class="step"><span class="num">2</span><h3>Pay PKR 6,000</h3><p>By JazzCash, EasyPaisa, card or bank transfer to your admin.</p></div>
+          <div class="step"><span class="num">3</span><h3>Invite team</h3><p>Add users, groups, and shared chats. Everyone only sees your data.</p></div>
+          <div class="step"><span class="num">4</span><h3>Catch up offline</h3><p>Back on Wi-Fi, missed messages sync automatically.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <span class="chip">Pricing</span>
+          <h2>One flat plan. No surprises.</h2>
+          <p class="muted">All features, all users, all chats.</p>
+        </div>
+        <div class="price-card glass card">
+          <div>
+            <h3>Team Plan</h3>
+            <p class="muted">Everything in CodeFaiz Messenger, one subscription.</p>
+          </div>
+          <div class="price"><span class="cur">PKR</span><span class="amt">6,000</span><span class="per">/ month</span></div>
+          <ul class="ticks">
+            <li><i class="fa-solid fa-check"></i> Unlimited users & groups</li>
+            <li><i class="fa-solid fa-check"></i> 1-to-1 & group chat</li>
+            <li><i class="fa-solid fa-check"></i> Photos & voice notes</li>
+            <li><i class="fa-solid fa-check"></i> Read / delivered / sent ticks</li>
+            <li><i class="fa-solid fa-check"></i> Offline sync</li>
+            <li><i class="fa-solid fa-check"></i> Dashboard & printable report</li>
+            <li><i class="fa-solid fa-check"></i> JazzCash · EasyPaisa · bank · card</li>
+          </ul>
+          <a href="signup.html" class="btn btn-primary btn-lg">Start free</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testi">
+      <div class="container">
+        <div class="sec-head"><span class="chip">Loved locally</span><h2>What teams are saying</h2></div>
+        <div class="grid-3">
+          <div class="card tweet"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>“Finally a WhatsApp we can white-label for our shop. Customers reply in our brand.”</p><div class="who"><span class="av" style="background:#3DC9C0">A</span><div><strong>Areeba T.</strong><span>Gulshan Pharmacy</span></div></div></div>
+          <div class="card tweet"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>“The offline sync saved our field team during a load-shedding week.”</p><div class="who"><span class="av" style="background:#FF7A00">M</span><div><strong>Musa U.</strong><span>Rides PK</span></div></div></div>
+          <div class="card tweet"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>“Payment flow with JazzCash was the easiest I’ve plugged into a SaaS.”</p><div class="who"><span class="av" style="background:#103A74">R</span><div><strong>Rahim S.</strong><span>VetCare</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta band-#103A74 text-#fff">
+      <div class="container cta-wrap">
+        <div><h2>Ready to go live?</h2><p>Join hundreds of Pakistani businesses.</p></div>
+        <a href="signup.html" class="btn btn-primary btn-lg">Create your tenant <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/login.js"></script>
+  <footer class="site-foot">
+    <div class="container foot-wrap">
+      <div>
+        <a href="index.html" class="brand light"><span class="brand-mark"><i class="fa-solid fa-comments"></i></span><span class="brand-name">CodeFaiz<b>Messenger</b></span></a>
+        <p class="muted small">Messaging SaaS built in Pakistan. Multi-tenant, real-time, offline-first.</p>
+      </div>
+      <div><h4>Product</h4><a href="about.html">About</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="contact.html">Contact</a></div>
+      <div><h4>Payments</h4><span>JazzCash</span><span>Easypaisa</span><span>Bank transfer</span><span>Visa / MC</span></div>
+    </div>
+    <div class="container foot-base"><span>© 2025 CodeFaiz Messenger</span><span>Built with StyleX-style utilities & Django 5</span></div>
+  </footer>
+
+  <script src="js/landing.js"></script>
 </body>
 </html>
