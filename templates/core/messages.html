@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Messages — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main chat-layout">
+  <section class="chat-list">
+    <div class="toolbar">
+      <label class="visually-hidden" for="searchBox">Search messages</label>
+      <input id="searchBox" type="search" placeholder="Search messages" />
+    </div>
+    <ul id="chatList" class="plain"></ul>
+    <p class="form-status" id="pageError" role="alert"></p>
+  </section>
+  <section class="chat-pane" aria-live="polite">
+    <div id="thread" class="thread"></div>
+    <form id="composer" class="composer" hidden>
+      <label class="visually-hidden" for="bodyInput">Message</label>
+      <input id="bodyInput" name="body" type="text" maxlength="4000" placeholder="Type a message" autocomplete="off" />
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/realtime-chat.js' %}"></script>
+<script src="{% static 'js/messages.js' %}"></script>
+{% endblock %}

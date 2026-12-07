@@ -1,0 +1,25 @@
+{% extends "website/base_site.html" %}
+{% load static %}
+{% block title %}Contact Us — CodeFaiz Messenger{% endblock %}
+{% block site_content %}
+<section class="section">
+  <div class="container narrow">
+    <h1>Contact Us</h1>
+    <form id="contactForm" class="form-card" novalidate>
+      {% csrf_token %}
+      <label>Name
+        <input type="text" name="name" required maxlength="120" autocomplete="name" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required maxlength="254" autocomplete="email" />
+      </label>
+      <label>Message
+        <textarea name="message" rows="5" required maxlength="5000"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
+      <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script src="{% static 'js/contact.js' %}"></script>
+{% endblock %}

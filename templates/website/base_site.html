@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_class %}site{% endblock %}
+{% block content %}
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="{% url 'website:index' %}" class="brand">
+      <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+      <span class="brand-name">CodeFaiz<b>Messenger</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="{% url 'website:index' %}" {% if request.path == '/' %}class="active"{% endif %}>Home</a>
+      <a href="{% url 'website:about' %}" {% if request.path == '/about/' %}class="active"{% endif %}>About</a>
+      <a href="{% url 'website:features' %}" {% if request.path == '/features/' %}class="active"{% endif %}>Features</a>
+      <a href="{% url 'website:services' %}" {% if request.path == '/services/' %}class="active"{% endif %}>Services</a>
+      <a href="{% url 'website:contact' %}" {% if request.path == '/contact/' %}class="active"{% endif %}>Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="{% url 'accounts:login' %}" class="btn btn-ghost">Log in</a>
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up</a>
+      <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="{% url 'website:index' %}">Home</a>
+    <a href="{% url 'website:about' %}">About</a>
+    <a href="{% url 'website:features' %}">Features</a>
+    <a href="{% url 'website:services' %}">Services</a>
+    <a href="{% url 'website:contact' %}">Contact Us</a>
+    <a href="{% url 'accounts:login' %}">Log in</a>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up</a>
+  </div>
+</header>
+<main>{% block site_content %}{% endblock %}</main>
+<footer class="site-foot">
+  <div class="container foot-base">
+    <span>© CodeFaiz Messenger</span>
+    <span><a href="{% url 'website:contact' %}">Contact Us</a></span>
+  </div>
+</footer>
+<script src="{% static 'js/site.js' %}"></script>
+{% endblock %}

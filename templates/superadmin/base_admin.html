@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="app-main admin-layout">
+  <aside class="admin-side" aria-label="Super admin">
+    <a href="{% url 'superadmin:dashboard' %}">Overview</a>
+    <a href="{% url 'superadmin:tenants' %}">Tenants</a>
+    <a href="{% url 'superadmin:plans' %}">Plans</a>
+    <a href="{% url 'superadmin:payments' %}">Payments</a>
+  </aside>
+  <section class="admin-body">
+    {% block admin_content %}{% endblock %}
+  </section>
+</main>
+{% endblock %}

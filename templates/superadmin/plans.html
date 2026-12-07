@@ -1,0 +1,18 @@
+{% extends "superadmin/base_admin.html" %}
+{% block admin_content %}
+<h1>Plans</h1>
+<table class="data-table">
+  <thead><tr><th>Name</th><th>Price (PKR)</th><th>Days</th></tr></thead>
+  <tbody>
+    {% for p in plans %}<tr><td>{{ p.name }}</td><td>{{ p.price_pkr }}</td><td>{{ p.duration_days }}</td></tr>{% empty %}<tr><td colspan="3">No plans.</td></tr>{% endfor %}
+  </tbody>
+</table>
+<h2>Add or update a plan</h2>
+<form method="post" action="{% url 'superadmin:plan_save' %}" class="form-card">
+  {% csrf_token %}
+  <label>Name <input name="name" required maxlength="60" /></label>
+  <label>Price (PKR) <input name="price_pkr" type="number" min="0" step="1" value="6000" /></label>
+  <label>Duration (days) <input name="duration_days" type="number" min="1" value="30" /></label>
+  <button class="btn btn-primary" type="submit">Save plan</button>
+</form>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "superadmin/base_admin.html" %}
+{% block admin_content %}
+<h1>Super admin overview</h1>
+<div class="grid-4">
+  <div class="card stat"><strong>{{ tenants }}</strong><span>Tenants</span></div>
+  <div class="card stat"><strong>{{ active }}</strong><span>Active subscriptions</span></div>
+  <div class="card stat"><strong>{{ pending }}</strong><span>Bank transfers waiting</span></div>
+  <div class="card stat"><strong>PKR {{ revenue }}</strong><span>Revenue (paid)</span></div>
+</div>
+{% endblock %}

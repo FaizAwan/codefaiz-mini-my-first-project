@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Workspace — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <h1>Welcome, {{ user.get_full_name|default:user.username }}</h1>
+  <p class="muted">Workspace: {{ request.tenant.name }}</p>
+  <div class="grid-3">
+    <a class="card" href="{% url 'core:dashboard' %}"><h3>Dashboard</h3><p>Totals for your workspace.</p></a>
+    <a class="card" href="{% url 'core:contacts' %}"><h3>Contacts</h3><p>Manage your contacts.</p></a>
+    <a class="card" href="{% url 'core:groups' %}"><h3>Groups</h3><p>Create and manage groups.</p></a>
+  </div>
+</main>
+{% endblock %}

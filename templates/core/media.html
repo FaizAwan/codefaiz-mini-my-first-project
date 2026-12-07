@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Media — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <h1>Media</h1>
+  <div class="toolbar">
+    <label class="visually-hidden" for="kindSelect">Filter by kind</label>
+    <select id="kindSelect">
+      <option value="">All</option>
+      <option value="image">Images</option>
+      <option value="voice">Voice notes</option>
+    </select>
+  </div>
+  <p class="form-status" id="pageError" role="alert"></p>
+  <div id="grid" class="media-grid"></div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/media.js' %}"></script>
+{% endblock %}

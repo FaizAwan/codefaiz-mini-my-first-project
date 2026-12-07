@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Report — {{ tenant.name }}{% endblock %}
+{% block content %}
+<main class="report">
+  <div class="no-print report-bar">
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print report</button>
+  </div>
+  <h1>{{ tenant.name }} — Activity report</h1>
+  <p class="muted">Generated {{ generated|date:"d M Y, H:i" }} (Asia/Karachi)</p>
+  <table class="report-table">
+    <tbody>
+      <tr><th>Active users</th><td>{{ users }}</td></tr>
+      <tr><th>Contacts</th><td>{{ contacts }}</td></tr>
+      <tr><th>Groups</th><td>{{ groups }}</td></tr>
+      <tr><th>Messages (total)</th><td>{{ messages_total }}</td></tr>
+      <tr><th>Messages read</th><td>{{ messages_read }}</td></tr>
+      <tr><th>Media files</th><td>{{ media_total }}</td></tr>
+    </tbody>
+  </table>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Chats — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <h1>Chats</h1>
+  <p class="form-status" id="pageError" role="alert"></p>
+  <table class="data-table">
+    <thead><tr><th>Type</th><th>Updated</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/chats.js' %}"></script>
+{% endblock %}

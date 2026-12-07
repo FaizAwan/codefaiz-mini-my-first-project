@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}CodeFaiz Messenger{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- StyleX output compiled by the StyleX bundler from static/styles/*.stylex.js -->
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% if user.is_authenticated and request.tenant %}
+  <header class="app-header">
+    <a href="{% url 'core:app_home' %}" class="brand">
+      <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+      <span class="brand-name">CodeFaiz<b>Messenger</b></span>
+    </a>
+    <nav class="app-nav" aria-label="App">
+      <a href="{% url 'core:dashboard' %}">Dashboard</a>
+      <a href="{% url 'core:contacts' %}">Contacts</a>
+      <a href="{% url 'core:groups' %}">Groups</a>
+      <a href="{% url 'core:chats' %}">Chats</a>
+      <a href="{% url 'core:messages' %}">Messages</a>
+      <a href="{% url 'core:media' %}">Media</a>
+      <a href="{% url 'billing:subscribe' %}">Billing</a>
+    </nav>
+    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-ghost">Log out</button>
+    </form>
+  </header>
+  {% endif %}
+
+  {% if messages %}
+  <div class="flash-wrap" role="status" aria-live="polite">
+    {% for m in messages %}<div class="flash flash-{{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <script>
+    // Shared helper: send JSON with CSRF token and return parsed JSON. Used by every page.
+    window.api = async function (url, options = {}) {
+      const csrf = document.querySelector('[name=csrfmiddlewaretoken]')?.value || getCookie('csrftoken');
+      const init = { method: options.method || 'GET', headers: { 'X-CSRFToken': csrf || '', 'Accept': 'application/json' }, credentials: 'same-origin' };
+      if (options.body && !(options.body instanceof FormData)) {
+        init.headers['Content-Type'] = 'application/json';
+        init.body = JSON.stringify(options.body);
+      } else if (options.body) {
+        init.body = options.body;
+      }
+      const res = await fetch(url, init);
+      const data = await res.json().catch(() => ({ ok: false, error: 'Bad response from server.' }));
+      if (!res.ok) throw new Error(data.error || 'Request failed.');
+      return data;
+    };
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return m ? m[2] : '';
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

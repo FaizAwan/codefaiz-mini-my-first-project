@@ -1,0 +1,23 @@
+{% extends "website/base_site.html" %}
+{% block title %}CodeFaiz Messenger — Business chat{% endblock %}
+{% block site_content %}
+<section class="hero">
+  <div class="container hero-wrap">
+    <div>
+      <h1>Business chat for your team, in your own workspace.</h1>
+      <p class="lead">One-to-one chats, group chats, photos, voice notes and delivery ticks. Each business gets a private workspace for <strong>PKR 6,000 per month</strong>.</p>
+      <div class="cta-row">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-lg">Sign up</a>
+        <a href="{% url 'website:features' %}" class="btn btn-outline btn-lg">See features</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-3">
+    <div class="card"><h3>1-to-1 and group chats</h3><p>Sent, delivered and read ticks on every message.</p></div>
+    <div class="card"><h3>Photos and voice notes</h3><p>Share images and voice messages inside each chat.</p></div>
+    <div class="card"><h3>Private per business</h3><p>Every record belongs to one business only.</p></div>
+  </div>
+</section>
+{% endblock %}

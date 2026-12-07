@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <div class="page-head">
+    <h1>Dashboard</h1>
+    <a class="btn btn-outline" href="{% url 'core:report' %}" target="_blank" rel="noopener">Printable report</a>
+  </div>
+  <p class="form-status" id="dashError" role="alert"></p>
+  <div class="grid-4" id="statsGrid">
+    <div class="card stat"><strong id="s-users">–</strong><span>Users</span></div>
+    <div class="card stat"><strong id="s-contacts">–</strong><span>Contacts</span></div>
+    <div class="card stat"><strong id="s-groups">–</strong><span>Groups</span></div>
+    <div class="card stat"><strong id="s-chats">–</strong><span>Chats</span></div>
+    <div class="card stat"><strong id="s-messages">–</strong><span>Messages</span></div>
+    <div class="card stat"><strong id="s-today">–</strong><span>Today</span></div>
+    <div class="card stat"><strong id="s-read">–</strong><span>Read</span></div>
+    <div class="card stat"><strong id="s-media">–</strong><span>Media files</span></div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

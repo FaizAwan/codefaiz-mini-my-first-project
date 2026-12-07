@@ -1,0 +1,39 @@
+{% extends "superadmin/base_admin.html" %}
+{% block admin_content %}
+<h1>Payments</h1>
+<form method="get" class="toolbar">
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    {% for value in "pending,paid,failed,rejected"|make_list %}{% endfor %}
+    <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+    <option value="paid" {% if status == "paid" %}selected{% endif %}>Paid</option>
+    <option value="failed" {% if status == "failed" %}selected{% endif %}>Failed</option>
+    <option value="rejected" {% if status == "rejected" %}selected{% endif %}>Rejected</option>
+    <option value="" {% if status == "" %}selected{% endif %}>All</option>
+  </select>
+  <button class="btn btn-outline" type="submit">Filter</button>
+</form>
+<table class="data-table">
+  <thead><tr><th>Reference</th><th>Tenant</th><th>Method</th><th>Amount</th><th>Status</th><th>Receipt</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p.reference }}</td>
+      <td>{{ p.tenant.name }}</td>
+      <td>{{ p.get_method_display }}</td>
+      <td>PKR {{ p.amount_pkr }}</td>
+      <td>{{ p.get_status_display }}</td>
+      <td>{% if p.receipt %}<a href="{{ p.receipt.url }}" target="_blank" rel="noopener">View</a>{% else %}–{% endif %}</td>
+      <td>
+        {% if p.status != "paid" %}
+        <form method="post" action="{% url 'superadmin:payment_approve' p.pk %}" class="inline">{% csrf_token %}<button class="btn btn-primary" type="submit">Approve</button></form>
+        <form method="post" action="{% url 'superadmin:payment_reject' p.pk %}" class="inline">{% csrf_token %}<button class="btn btn-ghost" type="submit">Reject</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No payments.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

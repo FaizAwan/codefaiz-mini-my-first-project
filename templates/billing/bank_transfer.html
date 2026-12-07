@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Bank transfer — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <h1>Bank transfer</h1>
+  <p>Pay PKR {{ plan.price_pkr }} to the bank account shown by your admin, then upload the receipt. A super admin approves it.</p>
+  <form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Submit receipt</button>
+  </form>
+</main>
+{% endblock %}

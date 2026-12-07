@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Log in — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <form method="post" class="auth-card">
+    {% csrf_token %}
+    <h1>Log in</h1>
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <label>{{ field.label }}
+      {{ field }}
+    </label>
+    {{ field.errors }}
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    <p class="muted">No account? <a href="{% url 'accounts:signup' %}">Sign up</a></p>
+  </form>
+</main>
+{% endblock %}

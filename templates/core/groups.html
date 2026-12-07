@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Groups — CodeFaiz Messenger{% endblock %}
+{% block content %}
+<main class="app-main">
+  <div class="page-head">
+    <h1>Groups</h1>
+    <button class="btn btn-primary" type="button" id="addBtn">New group</button>
+  </div>
+  <div class="toolbar">
+    <label class="visually-hidden" for="searchBox">Search groups</label>
+    <input id="searchBox" type="search" placeholder="Search groups" />
+  </div>
+  <p class="form-status" id="pageError" role="alert"></p>
+  <form id="itemForm" class="form-card" hidden>
+    <input type="hidden" name="id" />
+    <label>Group name <input name="name" required maxlength="120" /></label>
+    <label>Description <input name="description" maxlength="255" /></label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <button class="btn btn-ghost" type="button" id="cancelBtn">Cancel</button>
+    </div>
+  </form>
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Description</th><th>Members</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/groups.js' %}"></script>
+{% endblock %}
